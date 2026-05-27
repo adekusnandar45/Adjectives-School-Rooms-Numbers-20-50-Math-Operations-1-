@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Learning - Grade 3</title>
+    <style>
+        :root {
+            --primary: #1E3A8A; /* Navy */
+            --primary-light: #3B82F6;
+            --secondary: #93C5FD; /* Light Blue */
+            --accent: #FBBF24; /* Yellow */
+            --hero-bg: #FBCFE8; /* Pinkish */
+            --bg-color: #F8FAFC;
+            --text-main: #1E293B;
+            --text-light: #64748B;
+            --white: #FFFFFF;
+            --success: #22C55E;
+            --danger: #EF4444;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius-md: 0.5rem;
+            --radius-lg: 1rem;
+            --radius-full: 9999px;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { color: var(--primary); font-weight: 700; margin-bottom: 0.5rem; }
+        p { margin-bottom: 1rem; }
+        
+        .container { width: 100%; max-width: 1000px; margin: 0 auto; padding: 0 1rem; }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .gap-4 { gap: 1rem; }
+        .gap-2 { gap: 0.5rem; }
+        .text-center { text-align: center; }
+        .hidden { display: none !important; }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 0.75rem 1.5rem; font-weight: 600; border-radius: var(--radius-full);
+            cursor: pointer; transition: all 0.2s; border: none; font-size: 1rem;
+            box-shadow: var(--shadow-sm); outline: none;
+        }
+        .btn:focus { box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5); }
+        .btn:active { transform: scale(0.95); }
+        .btn-primary { background-color: var(--primary); color: var(--white); }
+        .btn-primary:hover { background-color: var(--primary-light); }
+        .btn-accent { background-color: var(--accent); color: var(--primary); }
+        .btn-accent:hover { background-color: #F59E0B; }
+        .btn-outline { background-color: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background-color: var(--secondary); color: var(--primary); }
+        .btn-icon { padding: 0.5rem; border-radius: 50%; width: 40px; height: 40px; }
+
+        /* Cards */
+        .card {
+            background-color: var(--white); border-radius: var(--radius-lg);
+            padding: 1.5rem; box-shadow: var(--shadow-md); margin-bottom: 1rem;
+        }
+
+        .header-top {
+            background-color: var(--white); box-shadow: var(--shadow-sm);
+            position: sticky; top: 0; z-index: 50;
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 1rem; }
+        .logo { font-size: 1.25rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 0.5rem;}
+        
+        .nav-menu { display: flex; list-style: none; gap: 1.5rem; transition: all 0.3s ease; }
+        .nav-link {
+            color: var(--text-light); text-decoration: none; font-weight: 600;
+            padding: 0.5rem; cursor: pointer; transition: color 0.2s; border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover, .nav-link.active { color: var(--primary); border-bottom-color: var(--accent); }
+
+        .controls { display: flex; gap: 0.5rem; align-items: center; }
+        .hamburger { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--primary); }
+
+        section { padding: 2rem 0; min-height: calc(100vh - 70px - 60px); animation: fadeIn 0.3s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Beranda */
+        .hero { background-color: var(--hero-bg); border-radius: var(--radius-lg); padding: 3rem 2rem; text-align: center; margin-bottom: 2rem; box-shadow: var(--shadow-md); }
+        .hero h1 { color: var(--primary); font-size: 2.5rem; margin-bottom: 1rem; }
+        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        .progress-container { width: 100%; background-color: #E2E8F0; border-radius: 999px; height: 1.5rem; overflow: hidden; margin-top: 0.5rem; }
+        .progress-bar { height: 100%; background-color: var(--success); transition: width 0.5s ease; width: 0%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8rem; font-weight: bold;}
+        
+        .sample-q { background: var(--secondary); padding: 1rem; border-radius: var(--radius-md); text-align: center; margin-top: 1rem;}
+        .sample-q .word { font-size: 1.5rem; font-weight: bold; color: var(--primary); letter-spacing: 2px;}
+
+        /* Materi */
+        .materi-nav { display: flex; gap: 1rem; margin-bottom: 1rem; overflow-x: auto; padding-bottom: 0.5rem;}
+        .materi-content { background: var(--white); padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+        .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem; }
+        .vocab-item { background: var(--bg-color); padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid var(--accent); }
+        
+        /* Flashcards */
+        .flashcard-container { display: flex; justify-content: center; align-items: center; gap: 1rem; margin: 2rem 0;}
+        .flashcard { 
+            width: 250px; height: 150px; perspective: 1000px; cursor: pointer;
+        }
+        .flashcard-inner {
+            position: relative; width: 100%; height: 100%; text-align: center;
+            transition: transform 0.6s; transform-style: preserve-3d;
+        }
+        .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+        .flashcard-front, .flashcard-back {
+            position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+            display: flex; align-items: center; justify-content: center; flex-direction: column;
+            border-radius: var(--radius-lg); box-shadow: var(--shadow-md); font-size: 1.5rem; font-weight: bold;
+        }
+        .flashcard-front { background-color: var(--primary); color: white; }
+        .flashcard-back { background-color: var(--accent); color: var(--primary); transform: rotateY(180deg); }
+
+        /* Kuis */
+        .quiz-header { display: flex; justify-content: space-between; margin-bottom: 1rem; font-weight: bold; background: var(--white); padding: 1rem; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);}
+        .question-box { font-size: 1.25rem; margin-bottom: 1.5rem; font-weight: 600; }
+        .passage-box { background-color: #FEF3C7; padding: 1rem; border-left: 4px solid #D97706; border-radius: var(--radius-md); margin-bottom: 1.5rem; font-style: italic; font-size:0.95rem;}
+        .options-grid { display: grid; gap: 1rem; }
+        .option-btn {
+            background-color: var(--white); border: 2px solid var(--secondary); padding: 1rem;
+            border-radius: var(--radius-md); cursor: pointer; font-size: 1rem; text-align: left; transition: all 0.2s;
+            display: flex; align-items: center; gap: 1rem;
+        }
+        .option-btn:hover { border-color: var(--primary); background-color: var(--bg-color); }
+        .option-btn.selected { background-color: var(--secondary); border-color: var(--primary); color: var(--primary); font-weight: bold;}
+        .option-btn.correct { background-color: #DCFCE7; border-color: var(--success); color: #166534; }
+        .option-btn.wrong { background-color: #FEE2E2; border-color: var(--danger); color: #991B1B; }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: absolute; top: 100%; left: 0; right: 0; background-color: var(--white);
+                flex-direction: column; gap: 0; padding: 1rem; box-shadow: var(--shadow-md);
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+            }
+            .nav-menu.show { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+            .nav-link { padding: 1rem; border-bottom: 1px solid #E2E8F0; display: block;}
+            .hamburger { display: block; }
+            .hero { padding: 2rem 1rem; }
+            .btn { min-height: 48px; /* Touch target */ }
+            .materi-nav { flex-direction: column; }
+        }
+
+        /* Footer & Developer */
+        footer { background-color: var(--primary); color: white; text-align: center; padding: 1.5rem; margin-top: auto; }
+        .dev-profile { display: flex; align-items: center; gap: 1.5rem; background: white; padding: 1.5rem; border-radius: var(--radius-lg); margin-bottom: 1rem; box-shadow: var(--shadow-md); color: var(--text-main);}
+        .dev-avatar { width: 80px; height: 80px; background-color: var(--secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem;}
+
+        /* Chart */
+        .chart-container { height: 200px; display: flex; align-items: flex-end; gap: 10px; border-bottom: 2px solid var(--text-main); border-left: 2px solid var(--text-main); padding: 10px; margin-top: 2rem;}
+        .chart-bar { background-color: var(--primary); width: 40px; border-radius: 4px 4px 0 0; transition: height 0.5s; position: relative; display: flex; justify-content: center;}
+        .chart-bar span { position: absolute; top: -25px; font-size: 0.8rem; font-weight: bold;}
+    </style>
+</head>
+<body>
+
+    <header class="header-top">
+        <div class="container nav-container">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                EngEdu Grade 3
+            </div>
+            
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a class="nav-link active" onclick="navigate('beranda')">Beranda</a></li>
+                    <li><a class="nav-link" onclick="navigate('materi')">Materi</a></li>
+                    <li><a class="nav-link" onclick="navigate('contoh')">Contoh Soal</a></li>
+                    <li><a class="nav-link" onclick="navigate('kuis')">Kuis</a></li>
+                    <li><a class="nav-link" onclick="navigate('skor')">Hasil Skor</a></li>
+                    <li><a class="nav-link" onclick="navigate('pengembang')">Pengembang</a></li>
+                </ul>
+            </nav>
+
+            <div class="controls">
+                <button class="btn btn-icon btn-outline" id="btnAudio" onclick="toggleAudio()" aria-label="Toggle Audio" title="BGM On/Off">
+                    <svg id="iconAudioOff" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+                    <svg id="iconAudioOn" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                </button>
+                <button class="btn btn-icon btn-outline" onclick="toggleFullScreen()" aria-label="Fullscreen" title="Fullscreen">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+                </button>
+                <button class="hamburger" onclick="toggleMobileMenu()">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="sec-beranda">
+            <div class="hero">
+                <h1>Hello, Students! 👋</h1>
+                <p>Welcome to English Interactive Learning.<br>Today we will learn about Adjectives, School Rooms, and Numbers!</p>
+                <button class="btn btn-primary" style="margin-top: 1rem; font-size: 1.2rem;" onclick="navigate('materi')">Mulai Belajar 🚀</button>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>Dashboard Kemajuan</h3>
+                    <p>Progres Belajar Anda:</p>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="overallProgress">0%</div>
+                    </div>
+                    <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;" id="badgesArea">
+                        <!-- Badges will be injected here -->
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Pemanasan (Warm Up)</h3>
+                    <div class="sample-q">
+                        <p>Susun huruf menjadi kata:</p>
+                        <div class="word">e - a - n - c - l</div>
+                        <p style="font-size: 0.9rem; margin-top:5px; color: var(--text-light);">Hint: Tidak kotor</p>
+                        <button class="btn btn-outline" style="padding: 0.2rem 0.5rem; font-size: 0.8rem; margin-top: 5px;" onclick="alert('Jawabannya adalah: CLEAN')">Lihat Jawaban</button>
+                    </div>
+                    <div class="sample-q">
+                        <p>What number is this?</p>
+                        <div class="word">45</div>
+                        <button class="btn btn-outline" style="padding: 0.2rem 0.5rem; font-size: 0.8rem; margin-top: 5px;" onclick="alert('Jawabannya adalah: Forty five')">Lihat Jawaban</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-materi" class="hidden">
+            <div class="materi-nav">
+                <button class="btn btn-accent" onclick="showMateri(1)">1. School Rooms</button>
+                <button class="btn btn-outline" onclick="showMateri(2)">2. Adjectives</button>
+                <button class="btn btn-outline" onclick="showMateri(3)">3. Numbers 20-50</button>
+                <button class="btn btn-outline" onclick="showMateri(4)">4. Math Operations</button>
+            </div>
+
+            <div class="materi-content" id="materiContent">
+                <!-- Content will be injected by JS -->
+            </div>
+            
+            <div style="text-align: right; margin-top: 1rem;">
+                <button class="btn btn-primary" onclick="playSound('click'); alert('Materi Selesai dibaca! Coba Kuis sekarang.')">Tandai Selesai ✓</button>
+            </div>
+        </section>
+
+        <section id="sec-contoh" class="hidden">
+            <h2>Contoh Soal & Pembahasan</h2>
+            <div class="card">
+                <h3>Soal 1: Adjectives & Rooms</h3>
+                <p><strong>Soal:</strong> The storage room is very small. The synonym of small is...</p>
+                <p><strong>Jawaban:</strong> Narrow / Tiny.</p>
+                <p><strong>Penjelasan:</strong> Gudang (storage room) itu kecil. Kata yang maknanya sama (sinonim) dengan small adalah narrow (sempit).</p>
+            </div>
+            <div class="card">
+                <h3>Soal 2: Adjectives & Rooms</h3>
+                <p><strong>Soal:</strong> The school yard looks clean because there is no...</p>
+                <p><strong>Jawaban:</strong> Rubbish / Trash.</p>
+                <p><strong>Penjelasan:</strong> Halaman sekolah terlihat bersih (clean) karena tidak ada sampah (rubbish).</p>
+            </div>
+            <div class="card">
+                <h3>Soal 3: Numbers & Math</h3>
+                <p><strong>Soal:</strong> What is three numbers after thirty?</p>
+                <p><strong>Jawaban:</strong> Thirty three (33).</p>
+                <p><strong>Penjelasan:</strong> Tiga angka setelah 30. Hitung maju: 31, 32, 33.</p>
+            </div>
+            <div class="card">
+                <h3>Soal 4: Numbers & Math</h3>
+                <p><strong>Soal:</strong> Twenty five plus five is...</p>
+                <p><strong>Jawaban:</strong> Thirty (30).</p>
+                <p><strong>Penjelasan:</strong> Plus artinya ditambah. 25 + 5 = 30.</p>
+            </div>
+        </section>
+
+        <section id="sec-kuis" class="hidden">
+            <div id="quizLogin" class="card text-center">
+                <h2>Siap untuk Kuis?</h2>
+                <p>Silakan masukkan nama dan kelasmu terlebih dahulu.</p>
+                <div style="max-width: 300px; margin: 1rem auto; display: flex; flex-direction: column; gap: 1rem;">
+                    <input type="text" id="studentName" placeholder="Nama Lengkap" style="padding: 0.75rem; border-radius: var(--radius-md); border: 1px solid #CBD5E1; font-size: 1rem;">
+                    <input type="text" id="studentClass" placeholder="Kelas (Contoh: III A)" style="padding: 0.75rem; border-radius: var(--radius-md); border: 1px solid #CBD5E1; font-size: 1rem;">
+                    <button class="btn btn-primary" onclick="startQuiz()">Mulai Kuis 🚀</button>
+                </div>
+            </div>
+
+            <div id="quizArea" class="hidden">
+                <div class="quiz-header">
+                    <span id="quizProgressText">Soal 1 dari 50</span>
+                    <span id="quizScoreText">Skor Sementara: 0</span>
+                </div>
+                
+                <div class="progress-container" style="margin-bottom: 1.5rem; height: 10px;">
+                    <div class="progress-bar" id="quizProgressBar"></div>
+                </div>
+
+                <div class="card" id="questionCard">
+                    <!-- Passage will be shown here if exists -->
+                    <div id="qPassage" class="passage-box hidden"></div>
+                    
+                    <div class="question-box" id="qText">Pertanyaan di sini?</div>
+                    
+                    <p id="qHint" style="font-size:0.85rem; color: var(--text-light); margin-bottom:1rem; display:none;">(Pilih lebih dari satu jawaban)</p>
+                    
+                    <div class="options-grid" id="qOptions">
+                        <!-- Options injected by JS -->
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                    <button class="btn btn-outline" id="btnCheckAnswer" onclick="checkAnswer()" disabled>Cek Jawaban</button>
+                    <button class="btn btn-primary hidden" id="btnNextQ" onclick="nextQuestion()">Selanjutnya ➔</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-skor" class="hidden">
+            <div class="card text-center" id="scoreCertificate">
+                <h1 style="color: var(--accent); font-size: 3rem; margin-bottom: 0;">🏆</h1>
+                <h2>Sertifikat Apresiasi</h2>
+                <p>Diberikan kepada:</p>
+                <h3 id="certName" style="font-size: 1.8rem; color: var(--primary);">Nama Siswa</h3>
+                <p>Kelas: <span id="certClass">III</span></p>
+                <p>Telah menyelesaikan kuis Bahasa Inggris dengan hasil:</p>
+                <div style="font-size: 4rem; font-weight: bold; color: var(--success); line-height: 1;" id="certScore">0</div>
+                <p style="margin-top: 1rem;">Benar: <span id="certCorrect">0</span> | Salah: <span id="certWrong">0</span></p>
+                
+                <div style="margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="navigate('kuis'); document.getElementById('quizLogin').classList.remove('hidden'); document.getElementById('quizArea').classList.add('hidden');">Ulangi Latihan ↻</button>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 2rem;">
+                <h3>Riwayat Nilaimu</h3>
+                <div class="chart-container" id="scoreChart">
+                    <!-- Chart bars injected here -->
+                </div>
+                <p style="text-align: center; font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">Grafik 5 percobaan terakhir</p>
+            </div>
+        </section>
+
+        <section id="sec-pengembang" class="hidden">
+            <h2>Tim Pengembang</h2>
+            <div class="dev-profile">
+                <div class="dev-avatar">👩‍🏫</div>
+                <div>
+                    <h3>Bunda Ana</h3>
+                    <p style="color: var(--text-light); margin-bottom: 0;">Guru & Penyusun Materi</p>
+                </div>
+            </div>
+            <div class="dev-profile">
+                <div class="dev-avatar">🏠</div>
+                <div>
+                    <h3>GURU Di Rumah</h3>
+                    <p style="color: var(--text-light); margin-bottom: 0;">Platform Edukasi</p>
+                </div>
+            </div>
+            <div class="card text-center">
+                <h3>MEDIA PEMBELAJARAN Bahasa Inggris</h3>
+                <p>Aplikasi SPA Interaktif Kelas III SD.<br>Dibuat untuk memudahkan belajar Adjectives, Rooms, dan Numbers.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 GURU Di Rumah - Bunda Ana. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // --- DATA & STATE ---
+        const state = {
+            currentNav: 'beranda',
+            audioEnabled: false,
+            bgmOscillator: null,
+            student: { name: '', class: '' },
+            quiz: {
+                current: 0,
+                score: 0,
+                correct: 0,
+                wrong: 0,
+                selectedOptions: [], // Array to support multiple answers
+                isAnswered: false
+            },
+            history: JSON.parse(localStorage.getItem('englishAppHistory')) || [],
+            materiProgress: JSON.parse(localStorage.getItem('englishAppProgress')) || {1:false, 2:false, 3:false, 4:false}
+        };
+
+        const materiData = {
+            1: `<h3>1. School Rooms (Ruangan Sekolah)</h3>
+                <p>Mari mengenal nama-nama ruangan di sekolah dalam Bahasa Inggris!</p>
+                <button class="btn btn-icon btn-outline" style="margin-bottom:1rem;" onclick="playSound('click')" aria-label="Dengarkan"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></button>
+                <div class="vocab-grid">
+                    <div class="vocab-item"><strong>School yard:</strong> Halaman sekolah</div>
+                    <div class="vocab-item"><strong>Computer room:</strong> Ruang komputer</div>
+                    <div class="vocab-item"><strong>Canteen:</strong> Kantin</div>
+                    <div class="vocab-item"><strong>Library:</strong> Perpustakaan</div>
+                    <div class="vocab-item"><strong>Classroom:</strong> Ruang kelas</div>
+                    <div class="vocab-item"><strong>Teacher’s room:</strong> Ruang guru</div>
+                    <div class="vocab-item"><strong>School clinic (UKS):</strong> Klinik sekolah</div>
+                    <div class="vocab-item"><strong>Storage room:</strong> Gudang</div>
+                </div>
+                <div style="margin-top:2rem; padding:1rem; background:#DBEAFE; border-radius:8px;">
+                    <p><strong>Simulasi Mini:</strong> Pasangkan di pikiranmu!</p>
+                    <p>Tempat membeli makanan = <em>Canteen</em></p>
+                    <p>Tempat membaca buku = <em>Library</em></p>
+                </div>`,
+            2: `<h3>2. Adjectives & Antonyms (Kata Sifat & Lawan Kata)</h3>
+                <p>Kata sifat digunakan untuk mendeskripsikan kondisi ruangan. Ketahui juga lawan katanya!</p>
+                <div class="flashcard-container">
+                    <button class="btn btn-outline" onclick="prevCard()">◄</button>
+                    <div class="flashcard" onclick="this.classList.toggle('flipped'); playSound('click')">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front" id="fcFront">Clean<br><span style="font-size:1rem; font-weight:normal">(Bersih)</span></div>
+                            <div class="flashcard-back" id="fcBack">Dirty<br><span style="font-size:1rem; font-weight:normal">(Kotor)</span></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" onclick="nextCard()">►</button>
+                </div>
+                <p class="text-center text-light" style="font-size:0.9rem">Klik kartu untuk melihat lawan katanya</p>
+                <ul style="margin-top:1.5rem; padding-left:1.5rem;">
+                    <li><strong>Tidy / Neat</strong> (Rapi) × <strong>Messy</strong> (Berantakan)</li>
+                    <li><strong>Big / Large</strong> (Besar) × <strong>Small / Narrow</strong> (Kecil/Sempit)</li>
+                    <li><strong>Crowded</strong> (Ramai) × <strong>Empty</strong> (Kosong)</li>
+                    <li><strong>Comfortable</strong> (Nyaman) × <strong>Uncomfortable</strong> (Tidak nyaman)</li>
+                </ul>
+                <p style="margin-top:1rem;"><strong>Contoh Kalimat:</strong><br>
+                "The canteen is clean and cozy." (Kantinnya bersih dan nyaman).</p>`,
+            3: `<h3>3. Numbers 20-50 (Angka 20-50)</h3>
+                <p>Pola penulisannya adalah: Puluhan + Satuan.</p>
+                <div class="vocab-grid">
+                    <div class="vocab-item"><strong>20:</strong> Twenty</div>
+                    <div class="vocab-item"><strong>21:</strong> Twenty one</div>
+                    <div class="vocab-item"><strong>30:</strong> Thirty</div>
+                    <div class="vocab-item"><strong>35:</strong> Thirty five</div>
+                    <div class="vocab-item"><strong>40:</strong> Forty <em>(Bukan Fourty)</em></div>
+                    <div class="vocab-item"><strong>44:</strong> Forty four</div>
+                    <div class="vocab-item"><strong>50:</strong> Fifty</div>
+                </div>`,
+            4: `<h3>4. Math Operations (Operasi Matematika)</h3>
+                <p>Kosakata penting dalam matematika dasar:</p>
+                <div class="card" style="background:#FEF3C7;">
+                    <p>➕ <strong>Plus:</strong> Tambah</p>
+                    <p>🟰 <strong>Result:</strong> Hasil</p>
+                    <p>⬅️ <strong>Before:</strong> Sebelum (Contoh: Number before 30 is 29)</p>
+                    <p>➡️ <strong>After:</strong> Sesudah (Contoh: Number after 30 is 31)</p>
+                </div>
+                <p><strong>Contoh Soal:</strong><br>
+                "Twenty five plus five" (25 + 5) hasilnya adalah <strong>thirty</strong> (30).</p>`
+        };
+
+        const flashcardsData = [
+            {f: 'Clean (Bersih)', b: 'Dirty (Kotor)'},
+            {f: 'Tidy (Rapi)', b: 'Messy (Berantakan)'},
+            {f: 'Big (Besar)', b: 'Small (Kecil)'},
+            {f: 'Crowded (Ramai)', b: 'Empty (Kosong)'},
+            {f: 'Quiet (Tenang)', b: 'Noisy (Berisik)'},
+            {f: 'Comfortable (Nyaman)', b: 'Uncomfortable (Tidak nyaman)'}
+        ];
+        let currentCardIdx = 0;
+
+        // --- QUIZ DATA (50 Questions) ---
+        const passageRendra = "My name is Rendra. This is my classroom. My classroom is big. There are thirty two chairs and sixteen tables. There is also a teacher’s table and chair. My classroom is comfortable. We clean it everyday.";
+        const passageDanang = "Danang : “Look at our class!”\nNanik : “Yes, it is dirty.”\nDanang : “Because no one cleans this class.”\nNanik : “What should we do?”\nDanang : “Let’s gather our friends.”\nNanik : “Okay. Should we make a cleaning schedule?”\nDanang : “Yes, it should.”\nNanik : “Okay! I will gather our friends.”";
+
+        const questionsData = [
+            // Q1-3 from Prompt text 1
+            { passage: passageRendra, text: "What is the size of Rendra’s classroom?", options: ["Small", "Medium", "Big", "Huge"], answer: "Big" },
+            { passage: passageRendra, text: "How many chairs are there in Rendra’s classroom?", options: ["16", "32", "24", "30"], answer: "32" },
+            { passage: passageRendra, text: "What does Rendra mention about the cleanliness of his classroom?", options: ["It is messy.", "They clean it every day.", "It is always dirty.", "No one cleans it."], answer: "They clean it every day." },
+            
+            // Q4-5 from Prompt (Multi-select modified to fit prompt request)
+            { text: "Here are numbers after forty three ….. (choose more than one)", options: ["forty four", "forty five", "forty", "thirty"], answer: ["forty four", "forty five"], multi: true },
+            { text: "Here are numbers before fifty …. (choose more than one)", options: ["twenty", "thirty", "sixty", "seventy"], answer: ["twenty", "thirty"], multi: true },
+            
+            // Q6-14 Math/Numbers from Prompt
+            { text: "What is three numbers after thirty?", options: ["Thirty one", "Thirty two", "Thirty three", "Thirty four"], answer: "Thirty three" },
+            { text: "What is four numbers after forty five?", options: ["Forty six", "Forty eight", "Forty nine", "Fifty"], answer: "Forty nine" },
+            { text: "What is the number after forty?", options: ["Thirty nine", "Forty one", "Forty two", "Fifty"], answer: "Forty one" },
+            { text: "What is the number after twenty six?", options: ["Twenty five", "Twenty seven", "Twenty eight", "Thirty"], answer: "Twenty seven" },
+            { text: "What is the result of nineteen plus four?", options: ["Twenty two", "Twenty three", "Twenty four", "Twenty five"], answer: "Twenty three" },
+            { text: "What is the number after forty eight?", options: ["Forty seven", "Forty nine", "Fifty", "Fifty one"], answer: "Forty nine" },
+            { text: "What is twenty one plus twenty five?", options: ["Forty", "Forty five", "Forty six", "Fifty"], answer: "Forty six" },
+            
+            // Q15-19 from Prompt Text 2
+            { passage: passageDanang, text: "What did Danang say about the class?", options: ["It is clean.", "Look at our class!", "It is big.", "It is comfortable."], answer: "Look at our class!" },
+            { passage: passageDanang, text: "Why is the class dirty?", options: ["Because they play inside.", "Because it is old.", "Because no one cleans this class.", "Because it is raining."], answer: "Because no one cleans this class." },
+            { passage: passageDanang, text: "What did Nanik suggest they do?", options: ["Go home.", "Make a cleaning schedule.", "Tell the teacher.", "Buy new brooms."], answer: "Make a cleaning schedule." },
+            { passage: passageDanang, text: "What did Danang agree to do?", options: ["Make a cleaning schedule.", "Clean it alone.", "Ignore it.", "Play outside."], answer: "Make a cleaning schedule." },
+            { passage: passageDanang, text: "Who said they would gather the friends?", options: ["Danang", "Nanik", "Teacher", "Wahyu"], answer: "Nanik" },
+
+            // Genapkan jadi 50 (31 more questions)
+            // Rooms (20-29)
+            { text: "Where do students borrow books?", options: ["Canteen", "School yard", "Library", "Computer room"], answer: "Library" },
+            { text: "We buy food and drinks in the...", options: ["Teacher's room", "Classroom", "Canteen", "School clinic"], answer: "Canteen" },
+            { text: "Where do students have Flag Ceremony?", options: ["Library", "School yard", "Storage room", "Toilet"], answer: "School yard" },
+            { text: "If you are sick at school, you go to...", options: ["School cooperative", "Headmaster's room", "School clinic (UKS)", "Canteen"], answer: "School clinic (UKS)" },
+            { text: "The room to learn about computers is...", options: ["Science laboratory", "Computer room", "Storage room", "Library"], answer: "Computer room" },
+            { text: "Where do the teachers sit and work?", options: ["Teacher's room", "Guard room", "School garden", "Canteen"], answer: "Teacher's room" },
+            { text: "We keep old and unused things in the...", options: ["Classroom", "Storage room", "Library", "Clinic"], answer: "Storage room" },
+            { text: "Where do students learn everyday?", options: ["School yard", "Classroom", "Canteen", "Guard room"], answer: "Classroom" },
+            { text: "Where can students buy pencils and notebooks?", options: ["School cooperative", "Library", "School garden", "Clinic"], answer: "School cooperative" },
+            { text: "The headmaster works in the...", options: ["Teacher's room", "Head of the school room", "Classroom", "Yard"], answer: "Head of the school room" },
+
+            // Adjectives & Antonyms (30-39)
+            { text: "The opposite of 'Clean' is...", options: ["Neat", "Dirty", "Big", "Quiet"], answer: "Dirty" },
+            { text: "The opposite of 'Big' is...", options: ["Small", "Large", "Wide", "Heavy"], answer: "Small" },
+            { text: "The classroom is not noisy. It is...", options: ["Quiet", "Crowded", "Messy", "Dirty"], answer: "Quiet" },
+            { text: "The opposite of 'Tidy' is...", options: ["Clean", "Messy", "Comfortable", "Empty"], answer: "Messy" },
+            { text: "The storage room is full of things. It is very...", options: ["Big", "Empty", "Crowded", "Clean"], answer: "Crowded" },
+            { text: "My chair is very soft. It is...", options: ["Uncomfortable", "Comfortable", "Dirty", "Hard"], answer: "Comfortable" },
+            { text: "The opposite of 'Crowded' is...", options: ["Empty", "Noisy", "Big", "Tidy"], answer: "Empty" },
+            { text: "The antonym of 'Narrow' is...", options: ["Small", "Tiny", "Wide", "Dirty"], answer: "Wide" },
+            { text: "A library should be...", options: ["Noisy", "Quiet", "Dirty", "Messy"], answer: "Quiet" },
+            { text: "If a room has garbage everywhere, it is...", options: ["Clean", "Tidy", "Dirty", "Empty"], answer: "Dirty" },
+
+            // Numbers & Math (40-50)
+            { text: "How do you write '22' in English?", options: ["Twenty", "Twelve", "Twenty two", "Thirty two"], answer: "Twenty two" },
+            { text: "How do you write '38' in English?", options: ["Thirty eight", "Thirteen eight", "Eighty three", "Twenty eight"], answer: "Thirty eight" },
+            { text: "What is '44' in English?", options: ["Fourteen four", "Forty four", "Fourty four", "Fifty four"], answer: "Forty four" },
+            { text: "What is '50' in English?", options: ["Fifteen", "Five zero", "Fifty", "Forty"], answer: "Fifty" },
+            { text: "Thirty plus ten is...", options: ["Thirty", "Forty", "Fifty", "Twenty"], answer: "Forty" },
+            { text: "Two numbers before thirty is...", options: ["Twenty eight", "Twenty nine", "Thirty one", "Thirty two"], answer: "Twenty eight" },
+            { text: "Forty five plus five is...", options: ["Forty", "Forty six", "Fifty", "Fifty five"], answer: "Fifty" },
+            { text: "Twenty plus twenty is...", options: ["Thirty", "Forty", "Fifty", "Sixty"], answer: "Forty" },
+            { text: "What is the number between 39 and 41?", options: ["Thirty eight", "Forty", "Forty two", "Fifty"], answer: "Forty" },
+            { text: "Ten plus fifteen is...", options: ["Twenty", "Twenty five", "Thirty", "Thirty five"], answer: "Twenty five" },
+            { text: "Fifty minus (kurang) ten is...", options: ["Thirty", "Forty", "Twenty", "Fifty"], answer: "Forty" }
+        ];
+
+        // --- AUDIO SYSTEM (Web Audio API) ---
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+
+        function initAudio() {
+            if (!audioCtx) audioCtx = new AudioContext();
+        }
+
+        function playSound(type) {
+            if (!state.audioEnabled) return;
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'click') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+            } else if (type === 'correct') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(600, audioCtx.currentTime + 0.1);
+                osc.frequency.setValueAtTime(800, audioCtx.currentTime + 0.2);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.3);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+            } else if (type === 'wrong') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.3);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.3);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+            }
+        }
+
+        function toggleAudio() {
+            state.audioEnabled = !state.audioEnabled;
+            document.getElementById('iconAudioOff').classList.toggle('hidden', state.audioEnabled);
+            document.getElementById('iconAudioOn').classList.toggle('hidden', !state.audioEnabled);
+            
+            if (state.audioEnabled) {
+                initAudio();
+                // Simple BGM Loop
+                state.bgmOscillator = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                state.bgmOscillator.type = 'sine';
+                state.bgmOscillator.frequency.value = 200; // Low hum
+                gain.gain.value = 0.02; // Very quiet
+                state.bgmOscillator.connect(gain);
+                gain.connect(audioCtx.destination);
+                state.bgmOscillator.start();
+            } else {
+                if (state.bgmOscillator) {
+                    state.bgmOscillator.stop();
+                    state.bgmOscillator = null;
+                }
+            }
+        }
+
+        // --- NAVIGATION & UI ---
+        function navigate(targetId) {
+            playSound('click');
+            // Hide all sections
+            document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Show target
+            document.getElementById('sec-' + targetId).classList.remove('hidden');
+            state.currentNav = targetId;
+
+            // Close mobile menu
+            document.getElementById('navMenu').classList.remove('show');
+
+            if(targetId === 'skor') updateScoreChart();
+            if(targetId === 'beranda') updateDashboard();
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('navMenu').classList.toggle('show');
+        }
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log(`Error attempting to enable fullscreen: ${err.message}`);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // --- MATERI LOGIC ---
+        function showMateri(id) {
+            playSound('click');
+            const contentDiv = document.getElementById('materiContent');
+            contentDiv.innerHTML = materiData[id];
+            
+            // Update button styles
+            const btns = document.querySelectorAll('.materi-nav .btn');
+            btns.forEach((btn, idx) => {
+                btn.className = (idx + 1 === id) ? 'btn btn-accent' : 'btn btn-outline';
+            });
+
+            // Mark progress
+            state.materiProgress[id] = true;
+            localStorage.setItem('englishAppProgress', JSON.stringify(state.materiProgress));
+            updateDashboard();
+        }
+
+        function updateFlashcard() {
+            document.getElementById('fcFront').innerHTML = flashcardsData[currentCardIdx].f;
+            document.getElementById('fcBack').innerHTML = flashcardsData[currentCardIdx].b;
+            document.querySelector('.flashcard').classList.remove('flipped');
+        }
+        function nextCard() { playSound('click'); currentCardIdx = (currentCardIdx + 1) % flashcardsData.length; updateFlashcard(); }
+        function prevCard() { playSound('click'); currentCardIdx = (currentCardIdx - 1 + flashcardsData.length) % flashcardsData.length; updateFlashcard(); }
+
+        function updateDashboard() {
+            let readCount = Object.values(state.materiProgress).filter(v => v).length;
+            let progress = (readCount / 4) * 50; // Materi is 50% of progress, Quiz is other 50%
+            if(state.history.length > 0) progress += 50;
+            
+            const pb = document.getElementById('overallProgress');
+            pb.style.width = progress + '%';
+            pb.innerText = progress + '%';
+
+            const badges = document.getElementById('badgesArea');
+            badges.innerHTML = '';
+            if(readCount > 0) badges.innerHTML += '<span style="background:var(--secondary); padding:2px 8px; border-radius:10px; font-size:0.8rem;">📘 Reader</span>';
+            if(readCount === 4) badges.innerHTML += '<span style="background:var(--accent); padding:2px 8px; border-radius:10px; font-size:0.8rem;">🎓 Master of Theory</span>';
+            if(state.history.length > 0) badges.innerHTML += '<span style="background:var(--success); color:white; padding:2px 8px; border-radius:10px; font-size:0.8rem;">🏆 Quiz Taker</span>';
+        }
+
+        // --- QUIZ ENGINE ---
+        function startQuiz() {
+            const name = document.getElementById('studentName').value.trim();
+            const cls = document.getElementById('studentClass').value.trim();
+            if(!name || !cls) { alert('Tulis nama dan kelasmu dulu ya!'); return; }
+
+            playSound('click');
+            state.student.name = name;
+            state.student.class = cls;
+            state.quiz = { current: 0, score: 0, correct: 0, wrong: 0, selectedOptions: [], isAnswered: false };
+            
+            document.getElementById('quizLogin').classList.add('hidden');
+            document.getElementById('quizArea').classList.remove('hidden');
+            
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = questionsData[state.quiz.current];
+            state.quiz.selectedOptions = [];
+            state.quiz.isAnswered = false;
+
+            // Progress Bar
+            const pBar = document.getElementById('quizProgressBar');
+            pBar.style.width = ((state.quiz.current / questionsData.length) * 100) + '%';
+            document.getElementById('quizProgressText').innerText = `Soal ${state.quiz.current + 1} dari ${questionsData.length}`;
+            document.getElementById('quizScoreText').innerText = `Skor: ${state.quiz.score}`;
+
+            // Content
+            const passageEl = document.getElementById('qPassage');
+            if (q.passage) {
+                passageEl.innerText = q.passage;
+                passageEl.classList.remove('hidden');
+            } else {
+                passageEl.classList.add('hidden');
+            }
+
+            document.getElementById('qText').innerText = `${state.quiz.current + 1}. ${q.text}`;
+            
+            const hintEl = document.getElementById('qHint');
+            hintEl.style.display = q.multi ? 'block' : 'none';
+
+            const optionsGrid = document.getElementById('qOptions');
+            optionsGrid.innerHTML = '';
+            
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('div');
+                btn.className = 'option-btn';
+                btn.innerHTML = `<span style="background:var(--bg-color); border:1px solid #ccc; width:24px; height:24px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-weight:bold;">${String.fromCharCode(65+idx)}</span> ${opt}`;
+                btn.onclick = () => selectOption(opt, btn, q.multi);
+                optionsGrid.appendChild(btn);
+            });
+
+            document.getElementById('btnCheckAnswer').disabled = true;
+            document.getElementById('btnCheckAnswer').classList.remove('hidden');
+            document.getElementById('btnNextQ').classList.add('hidden');
+        }
+
+        function selectOption(opt, btnEl, isMulti) {
+            if (state.quiz.isAnswered) return;
+            playSound('click');
+
+            if (!isMulti) {
+                // Single choice
+                state.quiz.selectedOptions = [opt];
+                document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                btnEl.classList.add('selected');
+            } else {
+                // Multi choice
+                const idx = state.quiz.selectedOptions.indexOf(opt);
+                if (idx > -1) {
+                    state.quiz.selectedOptions.splice(idx, 1);
+                    btnEl.classList.remove('selected');
+                } else {
+                    state.quiz.selectedOptions.push(opt);
+                    btnEl.classList.add('selected');
+                }
+            }
+
+            document.getElementById('btnCheckAnswer').disabled = state.quiz.selectedOptions.length === 0;
+        }
+
+        function checkAnswer() {
+            state.quiz.isAnswered = true;
+            const q = questionsData[state.quiz.current];
+            let isCorrect = false;
+
+            if (q.multi) {
+                // Check arrays match
+                const sortedSelected = [...state.quiz.selectedOptions].sort();
+                const sortedAnswer = [...q.answer].sort();
+                isCorrect = JSON.stringify(sortedSelected) === JSON.stringify(sortedAnswer);
+            } else {
+                isCorrect = state.quiz.selectedOptions[0] === q.answer;
+            }
+
+            if (isCorrect) {
+                playSound('correct');
+                state.quiz.correct++;
+                state.quiz.score += 2; // 50 questions * 2 = 100 max score
+            } else {
+                playSound('wrong');
+                state.quiz.wrong++;
+            }
+
+            // Visual feedback
+            const btns = document.querySelectorAll('.option-btn');
+            btns.forEach(btn => {
+                const optText = btn.innerText.substring(2).trim(); // remove "A " prefix
+                let isAnsCorrect = q.multi ? q.answer.includes(optText) : q.answer === optText;
+                let isAnsSelected = state.quiz.selectedOptions.includes(optText);
+
+                if (isAnsCorrect) {
+                    btn.classList.add('correct');
+                    btn.innerHTML += ' ✅';
+                } else if (isAnsSelected && !isAnsCorrect) {
+                    btn.classList.add('wrong');
+                    btn.innerHTML += ' ❌';
+                }
+                btn.style.cursor = 'default';
+            });
+
+            document.getElementById('btnCheckAnswer').classList.add('hidden');
+            document.getElementById('btnNextQ').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            state.quiz.current++;
+            if (state.quiz.current < questionsData.length) {
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            // Save history
+            const result = { date: new Date().toLocaleDateString(), score: state.quiz.score };
+            state.history.push(result);
+            if(state.history.length > 5) state.history.shift(); // Keep last 5
+            localStorage.setItem('englishAppHistory', JSON.stringify(state.history));
+            
+            updateDashboard();
+
+            // Populate Certificate
+            document.getElementById('certName').innerText = state.student.name;
+            document.getElementById('certClass').innerText = state.student.class;
+            document.getElementById('certScore').innerText = state.quiz.score;
+            document.getElementById('certCorrect').innerText = state.quiz.correct;
+            document.getElementById('certWrong').innerText = state.quiz.wrong;
+
+            // Auto navigate to skor
+            document.getElementById('navMenu').querySelector('a[onclick="navigate(\'skor\')"]').click();
+        }
+
+        // --- CHART SYSTEM ---
+        function updateScoreChart() {
+            const chartArea = document.getElementById('scoreChart');
+            chartArea.innerHTML = '';
+            
+            if(state.history.length === 0) {
+                chartArea.innerHTML = '<p style="color:var(--text-light); width:100%; text-align:center; padding-top:50px;">Belum ada riwayat kuis.</p>';
+                return;
+            }
+
+            state.history.forEach(item => {
+                const bar = document.createElement('div');
+                bar.className = 'chart-bar';
+                // Calculate height based on score (max 100, container height ~180px available)
+                const height = (item.score / 100) * 180;
+                bar.style.height = height + 'px';
+                
+                const label = document.createElement('span');
+                label.innerText = item.score;
+                
+                bar.appendChild(label);
+                chartArea.appendChild(bar);
+            });
+        }
+
+        // Initialize
+        window.onload = () => {
+            showMateri(1);
+            updateDashboard();
+        };
+
+    </script>
+</body>
+</html>
